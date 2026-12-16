@@ -1,0 +1,222 @@
+/* Additions for the three.js version. base.css is the same sheet as the plain version. */
+
+body { max-width: none; padding: 0; }
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4.5vw, 52px);
+}
+
+/* ---------------------------------------------------------------- the header */
+
+.hero {
+  --sunx: 140%;
+  --pad: clamp(20px, 4.5vw, 52px);
+  --fg: #f1eadc;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  overflow: hidden;
+  color: var(--fg);
+  background:
+    radial-gradient(ellipse 70vw 30vh at var(--sunx) 44%, rgba(255, 158, 108, .45), rgba(255, 158, 108, 0) 70%),
+    linear-gradient(to bottom,
+      #080c18 0%, #0f1527 14%, #1d2039 25%, #3b3452 33%,
+      #7a5766 39%, #b87c70 43%, #d99d7e 46%, #a5746e 51%, #3a2c39 60%, #1b1925 70%);
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.hero.ready canvas { opacity: 1; }
+.hero.grabbing canvas { cursor: grabbing; }
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(10, 10, 17, .92) 0%, rgba(10, 10, 17, .55) 22%, rgba(10, 10, 17, 0) 46%),
+    radial-gradient(ellipse 48vw 40vh at 18% 78%, rgba(10, 10, 17, .55), rgba(10, 10, 17, 0) 70%);
+}
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.peak { position: absolute; left: 0; top: 0; will-change: transform; }
+.pk {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.pk b {
+  display: block;
+  font: italic 400 14px/1.2 var(--serif);
+  color: var(--fg);
+}
+.pk span {
+  display: block;
+  margin-top: 2px;
+  font: 10px/1.3 var(--mono);
+  color: rgba(241, 234, 220, .55);
+}
+.pk i {
+  display: block;
+  width: 1px;
+  height: var(--lift, 24px);
+  margin: 5px auto 0;
+  background: linear-gradient(rgba(241, 234, 220, .65), rgba(241, 234, 220, .05));
+}
+
+.hero-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 15px var(--pad);
+  font: 12px/1.4 var(--mono);
+  color: rgba(241, 234, 220, .6);
+  pointer-events: none;
+}
+
+.hero-name {
+  position: absolute;
+  left: var(--pad);
+  bottom: 118px;
+  max-width: 36rem;
+  pointer-events: none;
+}
+.hero-name h1 {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(46px, 7.6vw, 94px);
+  line-height: .92;
+  letter-spacing: -.025em;
+  color: #f5eee0;
+}
+.hero-name .dev {
+  display: block;
+  margin-top: .42em;
+  font-size: .3em;
+  letter-spacing: 0;
+  color: rgba(245, 238, 224, .7);
+}
+.hero-name p {
+  margin: 18px 0 0;
+  max-width: 27em;
+  font-size: clamp(16px, 1.45vw, 18.5px);
+  line-height: 1.5;
+  color: rgba(245, 238, 224, .86);
+}
+
+/* compass tape, like the strip at the top of Drishya */
+.tape {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 64px;
+  height: 28px;
+  overflow: hidden;
+  pointer-events: none;
+  border-top: 1px solid rgba(241, 234, 220, .14);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.tape::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: #e79a76;
+}
+.tape-strip { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
+.tk { position: absolute; top: 0; width: 1px; height: 5px; background: rgba(241, 234, 220, .3); }
+.tk.mj { height: 9px; background: rgba(241, 234, 220, .55); }
+.tl {
+  position: absolute;
+  top: 12px;
+  transform: translateX(-50%);
+  font: 10px/1 var(--mono);
+  color: rgba(241, 234, 220, .45);
+}
+.tl.card { color: var(--fg); }
+.tp {
+  position: absolute;
+  top: 0;
+  width: 0; height: 0;
+  margin-left: -4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid #e79a76;
+}
+
+.hero-foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  font: 11px/1.5 var(--mono);
+  color: rgba(241, 234, 220, .5);
+}
+.hero-foot p { margin: 0; max-width: 112ch; }
+.hero-foot a { color: rgba(241, 234, 220, .8); text-decoration-color: rgba(231, 154, 118, .6); }
+.hero-foot .facing { white-space: nowrap; }
+.hero-foot .facing b { color: var(--fg); font-weight: 400; }
+
+/* without WebGL (or offline): just the sky and the words */
+.hero.no-gl .labels,
+.hero.no-gl .tape,
+.hero.no-gl .facing,
+.hero.no-gl .drag { display: none; }
+
+@media (max-width: 700px) {
+  .hero-name { bottom: 150px; }
+  .tape { top: 44px; bottom: auto; border-top: 0; border-bottom: 1px solid rgba(241, 234, 220, .14); }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .hero-top span:first-child { display: none; }
+  .pk span { display: none; }
+}
+
+/* ---------------------------------------------------------------- intro under the header */
+
+.masthead.below { padding-top: clamp(44px, 7vw, 80px); }
+.masthead.below .intro { margin-top: 0; }
+
+/* ---------------------------------------------------------------- capstone point cloud */
+
+.cloud {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 3;
+  margin: 20px 0 8px;
+  background: #15141a;
+  color: #a29b8c;
+  font: 12px/1.5 var(--mono);
+  text-align: center;
+  padding: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.cloud canvas { display: block; width: 100% !important; height: 100% !important; }
+.cloud:active { cursor: grabbing; }
+
+/* towns in the valley (lights) */
+.peak.town .pk b { font-style: normal; font-size: 12.5px; color: #ffd7a8; }
+.peak.town .pk span { color: rgba(255, 215, 168, .55); }
+.peak.town .pk i { background: linear-gradient(rgba(255, 215, 168, .6), rgba(255, 215, 168, .05)); }
+.tp.tt { border-top-color: #ffd7a8; }

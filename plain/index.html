@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Shrestha</title>
+<meta name="claude:search" content="A personal portfolio page for a computer engineer: a paper, internships, and a filterable list of projects that open for detail. Plain typographic layout on warm paper with one brick-red accent, like a hand-set personal homepage or a printed CV.">
+<meta name="description" content="Anuj Shrestha, computer engineer from Bhaktapur, Nepal. Generative-AI data, LLM security testing, medical image validation.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topline">
+  <span>Anuj Shrestha &middot; revised Dec 2026</span>
+  <span id="clock" aria-live="off">Lalitpur, Nepal</span>
+</div>
+
+<header class="masthead">
+  <h1>Anuj Shrestha <span class="dev" lang="ne">अनुज श्रेष्ठ</span></h1>
+  <div class="intro">
+    <p>I'm a computer engineer from Bhaktapur, Nepal. I finished my bachelor's at IOE Pulchowk Campus in May&nbsp;2026.</p>
+    <p>Most of my work sits between building machine-learning systems and checking whether they do what we think they do. I built the image-generation pipeline for a virtual try-on dataset that is going to WACV&nbsp;2027, tested small local language models against prompt injection, and spent a spring at NAAMII's AI and Ethics Lab collecting Facebook data and reading election manifestos.</p>
+    <p>I'd like to work on AI security and safety, and on AI governance in South Asia. Before engineering I did graphic design, and I still write poetry in Nepali.</p>
+  </div>
+  <p class="links">
+    <a href="mailto:anuujshrestha729@gmail.com">anuujshrestha729@gmail.com</a>
+    <a href="https://github.com/anuujshrestha">github.com/anuujshrestha</a>
+    <a href="https://linkedin.com/in/anuujshrestha">linkedin.com/in/anuujshrestha</a>
+  </p>
+</header>
+
+<div class="layout">
+
+<nav class="index" aria-label="Sections">
+  <ol>
+    <li><a href="#paper">Paper</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#elsewhere">Outside the terminal</a></li>
+    <li><a href="#school">School</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================== PAPER -->
+<section id="paper">
+  <h2><span class="num">1</span>Paper</h2>
+
+  <article class="paper">
+    <p class="cite-title">CURVTON-205K: A Mask-Free Difficulty-Stratified Synthetic Dataset for Robust and Scalable Virtual Try-On</p>
+    <p class="authors">Dipan Bartaula, <b>Anuj Shrestha</b>, Ankit Belbase, Anish Bishwakarma, Saroj Poudel, Samip Ghimire, Shashank Bhatta, Eric Arazo, Binod Bhattarai</p>
+    <p class="venue"><i>IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2027)</i>, accepted, to appear.</p>
+    <p class="small-links">
+      <a href="https://dipanbartaula.github.io/curvton/">project page</a>
+      <a href="https://github.com/curvton/CURVTON-205K_CODE">code</a>
+      <a href="https://huggingface.co/datasets/curvton2/curvton2">dataset</a>
+    </p>
+    <p>CURVTON is a synthetic dataset for virtual try-on. It needs no garment masks and is sorted by difficulty, so that models can be trained and tested on hard poses, occlusion and unfamiliar domains, not only clean studio photos.</p>
+    <p>I worked on the generation side. I wrote a Python pipeline that produces image triplets (a person, a target garment, and the person wearing it) with diffusion and vision-language models. I added a step where an open-source LLM turns a few seed keywords into full, structured prompts, which removed most of the manual prompt writing. I also did the batch processing and the quality filtering that throws out bad generations. Most of it ran over SSH on the CSCS GH200 cluster at the Swiss National Supercomputing Centre, with data on AWS S3 and EC2, and quick experiments on Colab and Lightning AI.</p>
+  </article>
+</section>
+
+<!-- ============================== WORK -->
+<section id="work">
+  <h2><span class="num">2</span>Work</h2>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3>Research Intern, AI and Ethics Lab</h3>
+      <span class="when">Mar&ndash;May 2026</span>
+    </div>
+    <p class="org">Nepal Applied Mathematics and Informatics Institute for Research (NAAMII), Kathmandu</p>
+    <p>I worked on <a href="https://transparency.naamii.org/">T4A (Transparency for Accountability)</a>, an open dashboard that tracks how more than 850 Facebook groups and 100 pages change their names and identities over time, as a way to map political influence and disinformation in Nepal.</p>
+    <p>I ran the Selenium collection pipeline against 600+ targets on Linux and kept a record of every way it broke: failed logins, CAPTCHAs, sessions that went stale, bot detection. That became a technical report with root causes and proposed fixes. I also built a reference table that lines up national events from 2017 to 2026 with peaks in group renames, and used AI tools to compare the four major parties' 2026 election manifestos on seven technology-policy themes. I checked every AI output against the manifestos themselves. It surfaced gaps in AI governance, digital rights and accountability commitments across all four parties.</p>
+  </article>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3>AI Intern</h3>
+      <span class="when">Dec 2025&ndash;Feb 2026</span>
+    </div>
+    <p class="org"><a href="https://hypermart.com.np/">Hypermart</a>, Lalitpur</p>
+    <p>I went looking for skin-condition datasets that represent Nepali and South Asian skin, found nothing usable, and recommended that the company collect samples legally through clinics and hospitals. With the team, I trained a multi-label classifier for 21 skin conditions using transfer learning (EfficientNet-B0, ResNet50, ViT) and put it behind a small local web demo.</p>
+  </article>
+
+  <article class="entry">
+    <div class="entry-head">
+      <h3>Participant, Sixth Annual Nepal AI School (ANAIS 2025)</h3>
+      <span class="when">Dec 2025&ndash;Jan 2026</span>
+    </div>
+    <p class="org">NAAMII, Kathmandu</p>
+    <p>A selective ten-day school with more than 60 hours of lectures and labs: reinforcement learning, generative models and LLMs, responsible AI, AI safety, graph neural networks and geometric deep learning. Our group's ideathon pitch was about monitoring glacial lakes.</p>
+  </article>
+</section>
+
+<!-- ============================== PROJECTS -->
+<section id="projects">
+  <h2><span class="num">3</span>Projects</h2>
+
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" data-f="all" aria-pressed="true">all</button>
+    <button type="button" data-f="research" aria-pressed="false">research</button>
+    <button type="button" data-f="security" aria-pressed="false">security</button>
+    <button type="button" data-f="ml" aria-pressed="false">ml</button>
+    <button type="button" data-f="systems" aria-pressed="false">systems</button>
+    <button type="button" data-f="web" aria-pressed="false">web &amp; mobile</button>
+    <button type="button" data-f="games" aria-pressed="false">games</button>
+    <span class="count" id="count"></span>
+    <button type="button" class="toggle-all" id="toggleAll">open all</button>
+  </div>
+
+  <h4 class="group">2026</h4>
+  <ul class="plist">
+
+    <li data-tags="systems">
+      <details>
+        <summary>
+          <span class="yr">Dec</span>
+          <span class="pt">PerfTrail, a resource monitor that remembers</span>
+          <span class="tg">systems</span>
+        </summary>
+        <div class="pd">
+          <p>Task Manager forgets everything after 60 seconds. PerfTrail is a small Windows tool that logs CPU, memory, every GPU, disk and network once a second in the background, and a viewer that lets you scroll back hours or days. The idea: play first, look at the graphs afterwards.</p>
+          <p>It's one 147&nbsp;KB executable with no installer. The logger takes about 0.5&nbsp;ms of CPU per second (around 0.004% of a 12-thread CPU) and writes about 1.1&nbsp;MB a day. Written in C against Win32, with an AI coding assistant. Not released yet.</p>
+          <p class="meta">C, Win32, GDI+</p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="research ml">
+      <details>
+        <summary>
+          <span class="yr">Nov</span>
+          <span class="pt">Femur and hip CT: does a good Dice score mean a good measurement?</span>
+          <span class="tg">research</span>
+        </summary>
+        <div class="pd">
+          <p>Segmentation models are usually judged by Dice, but a surgeon cares about the measurement that comes out the other end. I tested TotalSegmentator (nnU-Net) on 20 public CTs and measured the femoral-head diameter and centre, which feed into hip-replacement sizing.</p>
+          <p>Short answer: no. The faster 3&nbsp;mm model lowered Dice only a little (0.991 to 0.953) but made the typical surface error about four times larger. Three hips with Dice between 0.95 and 0.99 came out 8 to 17&nbsp;mm wrong on head size. That was the sphere-fitting step failing, not the masks. The quality check I set in advance missed them. And 5 of 40 hips had a metal hip replacement that has to be caught before measuring anything.</p>
+          <figure>
+            <img src="assets/femur_head_error_vs_dice.png" alt="Scatter plot of femur Dice against femoral-head diameter error for 34 hips. Errors stay under about 1 mm except three outliers of 8 to 17 mm, one of them at Dice 0.992." width="975" height="600" loading="lazy">
+            <figcaption>Dice against head-size error, 34 native hips. The worst error has one of the best Dice scores.</figcaption>
+          </figure>
+          <p class="note">It's a small study (N = 20, all from the model's own training and validation data, so absolute accuracy is optimistic), and the README lists its limits. An AI coding assistant wrote most of the code and drafted the analysis. I ran the study in Colab, reviewed the outputs, and chased down the outliers that turned into the implant and fit-failure findings.</p>
+          <p class="meta">Python, TotalSegmentator, nibabel, NumPy, SciPy, scikit-image, trimesh, OpenCV, Colab &middot; <a href="https://github.com/anuujshrestha/femur-ct-validation">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="security research">
+      <details>
+        <summary>
+          <span class="yr">Sep</span>
+          <span class="pt">A prompt-injection test harness for small local LLMs</span>
+          <span class="tg">security</span>
+        </summary>
+        <div class="pd">
+          <p>A fictional shop-support assistant holds a secret canary token in its system prompt. Ten YAML test cases try to get it out, across seven kinds of attack: direct override, pretending to be an authority, injection through a product review and an email, asking for the instructions, role-play, obfuscation and completion. A benign control case checks the baseline.</p>
+          <p>The runner talks to Ollama with a fresh context each time, five runs per case at temperature 0.7. The evaluator is deliberately dumb: a normalised substring match for the token in plain, reversed and base64 form. No LLM judge. Every request, response and verdict is saved, and I checked 30 verdicts from the first pass by hand.</p>
+          <p>qwen2.5:3b leaked the token in 32 of 45 attack runs (71.1%), llama3.2:3b in 10 of 45 (22.2%). Neither leaked on the control. Indirect injection worked best on both (10/10 and 7/10). Reading the responses showed that five of qwen's leaks were refusals that printed the token anyway, so I report this as <i>exposure</i>, not obedience.</p>
+          <p class="meta">Python, YAML, Ollama HTTP API, Matplotlib &middot; <a href="https://github.com/anuujshrestha/llm-injection-testbench">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="web">
+      <details>
+        <summary>
+          <span class="yr">May</span>
+          <span class="pt">ekantipur scraper</span>
+          <span class="tg">web</span>
+        </summary>
+        <div class="pd">
+          <p>A take-home assessment for an extraction internship at AudioBee. It pulls the first five entertainment stories from ekantipur.com (title, image, category, author) and the cartoon of the day, and writes them to JSON without hard-coded values. The category is read from the page header, with the URL path as a fallback.</p>
+          <p class="meta">Python, Playwright, uv &middot; <a href="https://github.com/anuujshrestha/ekantipur-scraper">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+  </ul>
+
+  <h4 class="group">From university, 2022&ndash;2026</h4>
+  <ul class="plist">
+
+    <li data-tags="research ml">
+      <details>
+        <summary>
+          <span class="yr">capstone</span>
+          <span class="pt">4D Gaussian splatting with static&ndash;dynamic separation</span>
+          <span class="tg">research</span>
+        </summary>
+        <div class="pd">
+          <p>Reconstructing a moving scene from a single (monocular) video. We split the scene into static and dynamic parts using optical-flow motion segmentation, and gave the dynamic part deformable Gaussians initialised from depth, so it stays consistent over time.</p>
+          <p>I looked after the multi-stage data pipeline: frame extraction, depth maps, point-cloud initialisation with COLMAP, and the motion segmentation.</p>
+          <p class="meta">Python, PyTorch, 3D Gaussian Splatting, COLMAP, optical flow, Colab, Kaggle</p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="ml">
+      <details>
+        <summary>
+          <span class="yr">minor</span>
+          <span class="pt">Speech emotion recognition with a distilled mixture of experts</span>
+          <span class="tg">ml</span>
+        </summary>
+        <div class="pd">
+          <p>We fine-tuned wav2vec2 (TensorFlow) as a teacher and distilled it into a mixture-of-experts student in PyTorch. The student beat VGG16 and ResNet50 baselines on speech emotion recognition. I prepared the labelled audio and extracted wav2vec2 features.</p>
+          <p class="meta">Python, PyTorch, TensorFlow, wav2vec2</p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="ml systems">
+      <details>
+        <summary>
+          <span class="yr">robotics</span>
+          <span class="pt">TurtleBot3: from rules to reinforcement learning</span>
+          <span class="tg">ml</span>
+        </summary>
+        <div class="pd">
+          <p>A DQN agent that drives a TurtleBot3 Burger through obstacles in Gazebo, compared against a rule-based controller. I wrote a custom Gymnasium environment: LiDAR readings binned by angle for the state, the action space, and the reward shaping. Everything ran in software-in-the-loop simulation on ROS2 Humble.</p>
+          <p class="meta">ROS2 Humble, Gazebo 11, Python, PyTorch, Gymnasium, Stable-Baselines3</p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="web">
+      <details>
+        <summary>
+          <span class="yr">2025</span>
+          <span class="pt">Drishya, a mountain compass for trekkers</span>
+          <span class="tg">mobile</span>
+        </summary>
+        <div class="pd">
+          <p>Point your phone at a ridge and it tells you which peak that is. Drishya computes the great-circle bearing and distance to each peak in an offline Nepal registry, and fuses the magnetometer, accelerometer and gyroscope with tilt compensation and figure-eight calibration so the arrow doesn't swim. Built in a team of three over four iterations for our IT Innovation and Entrepreneurship course, and tested on the bench against reference bearings and outdoors on Android phones.</p>
+          <p class="meta">Flutter, built with Claude &middot; <a href="https://github.com/anuujshrestha/drishya">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="systems">
+      <details>
+        <summary>
+          <span class="yr">OS</span>
+          <span class="pt">xv6 RISC-V: a scheduler, <code>ps</code>, shell history and a login</span>
+          <span class="tg">systems</span>
+        </summary>
+        <div class="pd">
+          <p>Changes to the xv6 teaching kernel, in C. A priority scheduler you pick at build time (<code>make qemu SCHEDULER=PRIORITY</code>) with a <code>set_priority</code> system call; a <code>ps</code> system call listing PID, state and priority; arrow-key shell history handled in the console driver; and a login through <code>init</code> that registers once, then gives three attempts per boot. Team of three, written up as an OS case study.</p>
+          <p class="meta">C, QEMU, RISC-V GCC, Make, WSL &middot; <a href="https://github.com/anuujshrestha/xv6-riscv-modified">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="web">
+      <details>
+        <summary>
+          <span class="yr">2024</span>
+          <span class="pt">A 3D art gallery you walk through in the browser</span>
+          <span class="tg">web</span>
+        </summary>
+        <div class="pd">
+          <p>First-person, pointer-lock walking with wall collisions, artworks on textured walls, a GLTF model, a video playing on a wall, background audio, and five kinds of light, including coloured point lights.</p>
+          <p class="meta">JavaScript, Three.js, Vite &middot; <a href="https://github.com/anuujshrestha/art_gallery">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="games">
+      <details>
+        <summary>
+          <span class="yr">OOP</span>
+          <span class="pt">BaalArjun, a 2D arrow-shooting game</span>
+          <span class="tg">games</span>
+        </summary>
+        <div class="pd">
+          <p>Top-down, single player. You are Arjuna, fighting across ten levels (the first three teach you how). Enemies move and shoot on their own; there are normal arrows and special &ldquo;Sudarshan&rdquo; arrows with their own trajectories, collision detection, a health and arrow HUD, and sound. Our OOP course project in C++ for a team of three, with assets adapted in Illustrator.</p>
+          <p class="meta">C++17, SFML, Git &middot; <a href="https://github.com/anuujshrestha/Baal-Arjun-A-2D-Arrow-Shooting-Game-In-C-">repository</a></p>
+        </div>
+      </details>
+    </li>
+
+    <li data-tags="systems">
+      <details>
+        <summary>
+          <span class="yr">C</span>
+          <span class="pt">Record keeping for a laptop store</span>
+          <span class="tg">systems</span>
+        </summary>
+        <div class="pd">
+          <p>From the C programming course: a terminal app to add, search, filter, edit and delete laptop records (model, processor, GPU, price, a unique code), saved to a file so nothing is lost between runs.</p>
+          <p class="meta">C</p>
+        </div>
+      </details>
+    </li>
+  </ul>
+  <p class="empty" id="empty" hidden>Nothing in this group yet.</p>
+</section>
+
+<!-- ============================== ELSEWHERE -->
+<section id="elsewhere">
+  <h2><span class="num">4</span>Outside the terminal</h2>
+
+  <p>Before engineering I studied graphic design at Neosphere (2019), and I kept at it in college: posters, banners and certificates for student clubs.</p>
+
+  <dl class="facts">
+    <dt>Creative Head, Engineering Students' Group of Bhaktapur</dt>
+    <dd><span class="when">2023&ndash;2024</span>Ran the graphics team: visual identity for every event, posters, banners, certificates and forms in Illustrator and Canva, and feedback on everyone's drafts.</dd>
+
+    <dt>Executive Member, ESGB</dt>
+    <dd><span class="when">2023&ndash;2026</span>Organised orientations, farewells and hikes for a group of 100+ students, a blood donation programme and a Ranjana Lipi workshop, and helped draft a constitution for the group (not finalised yet).</dd>
+
+    <dt>Graphic Designer, PDSC and LOCUS</dt>
+    <dd><span class="when">2022&ndash;2023</span>Banners, graphics and illustrations for tech events at Pulchowk, including LOCUS 2023 and its pre-events.</dd>
+
+    <dt>Writing</dt>
+    <dd>Poetry in Nepali. I've typed Nepali in Unicode since 2019.</dd>
+
+    <dt>Languages</dt>
+    <dd>Nepali and Newari (Nepal Bhasa), both native; English for work.</dd>
+  </dl>
+</section>
+
+<!-- ============================== SCHOOL -->
+<section id="school">
+  <h2><span class="num">5</span>School</h2>
+  <dl class="facts">
+    <dt>Bachelor in Computer Engineering, Institute of Engineering, Pulchowk Campus (TU)</dt>
+    <dd><span class="when">2022&ndash;2026</span>Average 70%. AI, data structures, operating systems, networks, DBMS, software engineering, robotics, simulation.</dd>
+    <dt>+2 Science, Khwopa Secondary School, Bhaktapur</dt>
+    <dd><span class="when">2019&ndash;2021</span>GPA 3.64.</dd>
+    <dt>Machine Learning Specialization, DeepLearning.AI</dt>
+    <dd><span class="when">2023</span>Coursera.</dd>
+  </dl>
+  <p class="tools"><b>Tools:</b> mostly Python and PyTorch; C and C++; Linux, SSH and Git; AWS S3/EC2 and remote GPU clusters; Selenium and Playwright; Three.js and Flutter; LaTeX for anything that has to be printed.</p>
+</section>
+
+<!-- ============================== CONTACT -->
+<section id="contact">
+  <h2><span class="num">6</span>Contact</h2>
+  <p class="contact-line">Email is best: <a href="mailto:anuujshrestha729@gmail.com" id="email">anuujshrestha729@gmail.com</a> <button type="button" class="copy" id="copy">copy</button></p>
+  <p>I'm on <a href="https://github.com/anuujshrestha">GitHub</a> and <a href="https://linkedin.com/in/anuujshrestha">LinkedIn</a>. I'm usually in Lalitpur or Bhaktapur, on Nepal time (UTC+5:45).</p>
+</section>
+
+</main>
+</div>
+
+<footer class="colophon">
+  <p>Plain HTML, CSS and a few lines of JavaScript. No framework, no trackers.</p>
+  <p>Set in your system's serif. <span lang="ne">धन्यवाद।</span></p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

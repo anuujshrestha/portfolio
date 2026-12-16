@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Shrestha</title>
+<meta name="claude:search" content="A personal portfolio that plays out as a sunrise: a 360-degree point-cloud panorama of Himalayan peaks at night that visitors drag to spin, then sections that warm from night to daylight as you scroll. It shows an animated dataset-generation feedback loop, image comparisons, small playable demos and project clips.">
+<meta name="description" content="Anuj Shrestha, computer engineer from Bhaktapur, Nepal. Synthetic data for virtual try-on (WACV 2027), LLM prompt-injection testing, medical image validation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ======================================================== night: the panorama -->
+<header class="hero no-gl" id="hero">
+  <canvas id="ridge" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="labels" id="labels" aria-hidden="true"></div>
+  <div class="hero-top">
+    <span>Nagarkot, 27.715&deg;&nbsp;N 85.520&deg;&nbsp;E</span>
+    <span id="clock">Lalitpur, Nepal</span>
+  </div>
+  <div class="hero-name">
+    <h1>Anuj Shrestha <span class="dev" lang="ne">अनुज श्रेष्ठ</span></h1>
+    <p>Computer engineer from Bhaktapur. I make training data for generative models, attack small language models on purpose, and check what the metrics miss.</p>
+  </div>
+  <div class="tape" aria-hidden="true"><div class="tape-strip" id="tapeStrip"></div></div>
+  <div class="hero-foot">
+    <p><span class="drag">Drag to turn all the way round.</span> Peaks sit at their real bearing and distance from Nagarkot (the maths from <a href="#drishya">Drishya</a>); the valley lights are Kathmandu, Lalitpur and Bhaktapur. The ground in between is generated.</p>
+    <span class="facing">facing <b id="tapeRead">318&deg;</b></span>
+  </div>
+</header>
+
+<nav class="bar" id="bar" aria-label="Sections">
+  <a class="me" href="#hero">Anuj Shrestha</a>
+  <div class="bar-links">
+    <a href="#paper">Paper</a><a href="#work">Work</a><a href="#more">Projects</a><a href="#path">Path</a><a href="#contact">Contact</a>
+  </div>
+  <span class="sun" id="sun" title="How far the sun has risen as you scroll">sun &minus;18&deg;</span>
+</nav>
+
+<main>
+
+<!-- ======================================================== intro -->
+<section class="band intro" style="--a:#0a0b14;--b:#10111f">
+  <div class="wrap">
+    <p class="big">I like the part of machine learning where you check the work.</p>
+    <div class="facts">
+      <div><b>WACV 2027</b><span>second author, synthetic try-on data</span></div>
+      <div><b>IOE Pulchowk</b><span>computer engineering, 2022&ndash;2026</span></div>
+      <div><b>NAAMII</b><span>AI and Ethics Lab, research intern</span></div>
+      <div><b>Next</b><span>AI security, safety and governance</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== the paper -->
+<section class="band" id="paper" style="--a:#10111f;--b:#17172b">
+  <div class="wrap">
+    <p class="kicker">The paper</p>
+    <h2>CURVTON&#8209;205K: 205,000 try&#8209;on images that nobody had to mask</h2>
+    <p class="lede">Virtual try-on models learn from triplets: a person, a garment, and the person wearing it. Most pipelines lean on parsing masks and dense-pose annotations, and real datasets are mostly clean studio poses. We generated the triplets instead, without masks, sorted them into easy, medium and hard, and had a vision-language model check every one.</p>
+    <p class="cite">Bartaula, <b>Shrestha</b>, Belbase, Bishwakarma, Poudel, Ghimire, Bhatta, Arazo, Bhattarai &middot; <i>WACV 2027</i>, accepted &middot;
+      <a href="https://curvton2.github.io/curvton/">project page</a> &middot; <a href="https://github.com/curvton2/CURVTON_205K">code</a> &middot; <a href="https://huggingface.co/datasets/curvton2/curvton2">dataset</a></p>
+
+    <figure class="teaser reveal" id="teaser">
+      <div class="tz-card"><img src="assets/img/fig1_person.jpg" alt="Source person" width="560" height="560"><span>person</span></div>
+      <div class="tz-op" aria-hidden="true">+</div>
+      <div class="tz-card"><img src="assets/img/fig1_garment.jpg" alt="Target garment" width="560" height="560"><span>garment</span></div>
+      <div class="tz-op arrow" aria-hidden="true">&rarr;</div>
+      <div class="tz-card out"><img src="assets/img/fig1_person.jpg" alt="" width="560" height="560"><div class="tz-wipe"><img src="assets/img/fig1_tryon.jpg" alt="Generated try-on" width="560" height="560"></div><i class="tz-beam"></i><span>try-on, no masks</span></div>
+    </figure>
+
+    <h3 class="sub">The loop that decides what gets in</h3>
+    <p class="note-l">Every try-on is checked by a VLM. A rejected one goes back to the generator with a better prompt, up to four times. These are real attempts from the paper (Figs. 13 and 15).</p>
+
+    <div class="loop reveal" id="loop">
+      <div class="lp-pick" id="lpPick" role="group" aria-label="Choose an example"></div>
+      <div class="lp-stage">
+        <div class="lp-in">
+          <div class="lp-img"><img id="lpPerson" alt=""><span>person</span></div>
+          <div class="lp-img"><img id="lpGarment" alt=""><span>garment</span></div>
+        </div>
+        <i class="wire" id="w1"></i>
+        <div class="node" id="lpGen">
+          <b>Generator</b><small>FLUX.2 [klein] 9B</small>
+          <span class="prompt" id="lpPrompt">base prompt</span>
+        </div>
+        <i class="wire" id="w2"></i>
+        <div class="lp-out" id="lpOut">
+          <img id="lpA" alt=""><img id="lpB" alt="" class="off">
+          <span class="att" id="lpAtt">attempt 1 of 4</span>
+          <span class="stamp" id="lpStamp"></span>
+          <i class="scan" id="lpScan"></i>
+        </div>
+        <i class="wire" id="w3"></i>
+        <div class="node vlm" id="lpVlm">
+          <b>Assessor</b><small>Qwen3-VL 32B</small>
+          <ul id="lpChecks"><li>garment matches</li><li>placement makes sense</li><li>same person, same scene</li><li>no visible artifacts</li></ul>
+          <span class="verdict" id="lpVerdict"></span>
+        </div>
+        <div class="ret" id="lpRet"><i></i><span>rejected &rarr; refined prompt &rarr; try again</span></div>
+      </div>
+      <div class="lp-foot">
+        <div class="lp-hist" id="lpHist"></div>
+        <button type="button" class="btn" id="lpPlay">Pause</button>
+      </div>
+    </div>
+
+    <div class="mine">
+      <h3 class="sub">What I built</h3>
+      <ol>
+        <li><b>The generation pipeline.</b> Python that turns people and garments into triplets with diffusion and vision-language models, in large batches.</li>
+        <li><b>Prompts from a few words.</b> An open-source LLM expands sparse seed keywords into full, structured prompts, so nobody writes them by hand.</li>
+        <li><b>Running it at scale.</b> Batch jobs over SSH on the CSCS GH200 cluster, data on AWS S3 and EC2, and quality filtering of what came out.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== selected work -->
+<section class="band" id="work" style="--a:#17172b;--b:#2a2140">
+  <div class="wrap">
+    <p class="kicker">Selected work</p>
+
+    <!-- femur -->
+    <article class="case reveal">
+      <div class="case-vis">
+        <div class="cmp" id="cmpFemur" tabindex="0" role="slider" aria-label="Compare the normal and fast models" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <img src="assets/img/femur_full.jpg" alt="CT of a pelvis with a right hip implant, normal model's outline" width="720" height="785">
+          <div class="cmp-top"><img src="assets/img/femur_fast.jpg" alt="Same CT, fast model's outline" width="720" height="785"></div>
+          <i class="cmp-h"><b>&#8596;</b></i>
+          <span class="cmp-l">fast model, 3&nbsp;mm</span><span class="cmp-r">normal model, 1.5&nbsp;mm</span>
+        </div>
+        <p class="cap">Scan s0058: a metal hip replacement. Green is the expert's outline, red is the model's. Drag to compare the two models.</p>
+      </div>
+      <div class="case-txt">
+        <p class="tag">Medical imaging &middot; Nov 2026</p>
+        <h3>Dice said 0.99. The hip was 17&nbsp;mm off.</h3>
+        <p>I checked a popular bone-segmentation model (TotalSegmentator) on 20 public CT scans, measuring what a surgeon would use: the size and centre of the femoral head.</p>
+        <div class="stats">
+          <div><b>4&times;</b><span>more surface error from the fast model, for a Dice drop of only 0.04</span></div>
+          <div><b>3</b><span>hips with Dice 0.95&ndash;0.99 that came out 8&ndash;17&nbsp;mm wrong</span></div>
+          <div><b>5 / 40</b><span>hips had a metal implant that must be caught first</span></div>
+        </div>
+        <p class="small">Small study, and the scans were in the model's own training data. An AI coding assistant wrote most of the code; I ran the study and chased down the outliers. <a href="https://github.com/anuujshrestha/femur-ct-validation">Repository</a></p>
+      </div>
+    </article>
+
+    <!-- prompt injection -->
+    <article class="case flip reveal">
+      <div class="case-vis">
+        <div class="dots" id="dots" aria-label="Token exposed in 32 of 45 attack runs for qwen2.5:3b and 10 of 45 for llama3.2:3b">
+          <div class="drow"><span class="dname">qwen2.5:3b</span><div class="dgrid" data-n="45" data-k="32"></div><b class="dnum">0</b></div>
+          <div class="drow"><span class="dname">llama3.2:3b</span><div class="dgrid" data-n="45" data-k="10"></div><b class="dnum">0</b></div>
+          <div class="dkey"><span><i class="leak"></i>secret leaked</span><span><i></i>held</span><span>control runs: 0 of 5 leaked, both models</span></div>
+        </div>
+        <p class="cap">One dot per attack run, 45 per model. Indirect injection (a poisoned review, a poisoned email) worked best: 10/10 and 7/10.</p>
+      </div>
+      <div class="case-txt">
+        <p class="tag">LLM security &middot; Sep 2026</p>
+        <h3>Hide a secret in the prompt, then try ten ways to steal it</h3>
+        <p>A fake shop assistant keeps a canary token in its system prompt. Ten YAML attacks go after it: overrides, fake authority, poisoned reviews and emails, role-play, obfuscation. Five runs each, fresh context, two small local models.</p>
+        <p>The judge is deliberately dumb: a substring match for the token, plain, reversed or base64. No LLM grading another LLM. Reading the transcripts turned up something the numbers hid: five of qwen's "leaks" were refusals that printed the token anyway.</p>
+        <p class="small"><a href="https://github.com/anuujshrestha/llm-injection-testbench">Repository</a> &middot; Python, Ollama, YAML</p>
+      </div>
+    </article>
+
+    <!-- capstone -->
+    <article class="case reveal">
+      <div class="case-vis">
+        <div class="cyc" id="cyc">
+          <img src="assets/img/cap_seq2_gt.jpg" alt="Input video frame" class="on" width="848" height="480">
+          <img src="assets/img/cap_seq2_static.jpg" alt="Static background only" width="848" height="480">
+          <img src="assets/img/cap_seq2_dynamic.jpg" alt="Moving parts only" width="848" height="480">
+          <img src="assets/img/cap_seq2_mask.jpg" alt="Motion mask" width="848" height="480">
+        </div>
+        <div class="cyc-tabs" id="cycTabs" role="group" aria-label="Choose a layer"><button type="button" aria-pressed="true">input frame</button><button type="button">static</button><button type="button">dynamic</button><button type="button">motion mask</button></div>
+        <div class="cloud" id="cloud" aria-label="3D point cloud">The point cloud loads when you get here.</div>
+        <p class="cap">Above: one frame, split by our model into what stays and what moves. Below: 27,696 points from the capstone's depth + COLMAP step; drag to turn.</p>
+      </div>
+      <div class="case-txt">
+        <p class="tag">3D vision &middot; capstone, 2025&ndash;26</p>
+        <h3>Splitting a video into what stays and what moves</h3>
+        <p>4D Gaussian splatting rebuilds a moving scene from one ordinary video. We separate the static background from the moving parts with optical-flow motion segmentation, then give only the moving part deformable Gaussians, initialised from depth.</p>
+        <p>I ran the data side: frame extraction, depth maps, COLMAP point clouds and the motion masks.</p>
+        <p class="small">Python, PyTorch, COLMAP, optical flow</p>
+      </div>
+    </article>
+
+    <!-- NAAMII -->
+    <article class="case flip reveal">
+      <div class="case-vis">
+        <div class="flow" id="flow">
+          <div class="fstage"><b>600+</b><span>Facebook targets</span></div>
+          <div class="fstage" data-fail="login failed"><b>Login</b><span>credentials, 2FA</span></div>
+          <div class="fstage" data-fail="session went stale"><b>Session</b><span>cookies, timeouts</span></div>
+          <div class="fstage" data-fail="CAPTCHA wall"><b>CAPTCHA</b><span>challenges</span></div>
+          <div class="fstage" data-fail="flagged as a bot"><b>Detection</b><span>behaviour checks</span></div>
+          <div class="fstage ok"><b>Data</b><span>for the dashboard</span></div>
+          <i class="fpulse" id="fpulse"></i>
+        </div>
+        <p class="cap">The four layers where a collection run broke, which I logged and wrote up with root causes. A diagram, not real rates.</p>
+      </div>
+      <div class="case-txt">
+        <p class="tag">AI and society &middot; NAAMII, Mar&ndash;May 2026</p>
+        <h3>Watching 850 Facebook groups change their names</h3>
+        <p>At NAAMII's AI and Ethics Lab I worked on <a href="https://transparency.naamii.org/">T4A</a>, an open dashboard tracking how 850+ Facebook groups and 100+ pages rename themselves, a trace of political influence in Nepal.</p>
+        <p>I ran the Selenium collection on Linux, documented every way it failed, matched rename peaks to national events from 2017 to 2026, and compared four parties' 2026 manifestos on seven technology themes, checking each AI summary against the source.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ======================================================== more -->
+<section class="band" id="more" style="--a:#2a2140;--b:#5a3048">
+  <div class="wrap">
+    <p class="kicker">Smaller things</p>
+    <h2>Course projects and side tools</h2>
+
+    <div class="grid">
+
+      <article class="tile reveal">
+        <div class="tvis ser" id="ser">
+          <img src="assets/img/ser_01.jpg" alt="" class="on"><img src="assets/img/ser_02.jpg" alt=""><img src="assets/img/ser_03.jpg" alt=""><img src="assets/img/ser_04.jpg" alt=""><img src="assets/img/ser_05.jpg" alt=""><img src="assets/img/ser_07.jpg" alt=""><img src="assets/img/ser_08.jpg" alt="">
+          <i class="play"></i><span class="emo" id="serEmo">neutral</span>
+        </div>
+        <h3>Hearing emotion in speech</h3>
+        <p>A wav2vec2 teacher distilled into a mixture-of-experts student that beat VGG16 and ResNet50. Above: real spectrograms from our data, one clip per emotion.</p>
+        <p class="meta">minor project &middot; PyTorch, TensorFlow</p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis"><canvas id="lidar" aria-label="Animated sketch of a robot reading LiDAR"></canvas></div>
+        <h3>TurtleBot3: rules versus a learned policy</h3>
+        <p>A DQN agent driving through obstacles in Gazebo against a rule-based controller. The state is LiDAR binned by angle, as sketched here (an illustration, not a recording).</p>
+        <p class="meta">ROS2 Humble, Gazebo, Gymnasium</p>
+      </article>
+
+      <article class="tile reveal" id="drishya">
+        <div class="tvis compass" id="compass" tabindex="0" aria-label="Compass sketch; drag or use arrow keys to turn">
+          <svg viewBox="-120 -120 240 240" id="cmpSvg" aria-hidden="true"></svg>
+          <img src="assets/img/drishya_icon.png" alt="Drishya app icon" class="icon" width="160" height="160">
+          <span class="read" id="cmpRead"></span>
+        </div>
+        <h3>Drishya, a mountain compass</h3>
+        <p>Pick a peak and the arrow points to it, with its distance. Great-circle bearings, sensor fusion and an offline peak list, in Flutter. Drag the dial: same maths, from Nagarkot.</p>
+        <p class="meta">2025, team of three &middot; <a href="https://github.com/anuujshrestha/drishya">repository</a></p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis term"><pre id="term" aria-label="Terminal replay of the modified xv6 boot, login and ps"></pre></div>
+        <h3>xv6: a login, a scheduler and <code>ps</code></h3>
+        <p>Changes to a teaching kernel in C: priority scheduling picked at build time, a <code>ps</code> system call, shell history and a login. Replayed with the kernel's own print strings.</p>
+        <p class="meta">OS course, team of three &middot; <a href="https://github.com/anuujshrestha/xv6-riscv-modified">repository</a></p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis"><video src="assets/img/gallery.mp4" poster="assets/img/gallery_poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Walking through the 3D gallery"></video></div>
+        <h3>A gallery you walk through</h3>
+        <p>First-person 3D art gallery in the browser: paintings, a GLTF dragon, a video on the wall, five kinds of light. Frames rendered from the real project.</p>
+        <p class="meta">2024, team of three &middot; Three.js &middot; <a href="https://github.com/anuujshrestha/art_gallery">repository</a></p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis"><canvas id="baal" aria-label="Small playable scene using the game's sprites; tap to shoot"></canvas></div>
+        <h3>BaalArjun</h3>
+        <p>A C++ arrow-shooting game in ten levels, with a special "Sudarshan" arrow. These are its own sprites, restaged on the web: tap to shoot.</p>
+        <p class="meta">OOP course, team of three &middot; C++, SFML &middot; <a href="https://github.com/anuujshrestha/Baal-Arjun-A-2D-Arrow-Shooting-Game-In-C-">repository</a></p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis"><video src="assets/img/scrape.mp4" poster="assets/img/scrape_poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Screen recording: inspecting ekantipur's page"></video></div>
+        <h3>An ekantipur scraper</h3>
+        <p>A take-home task: pull the top entertainment stories and the cartoon of the day into JSON, with nothing hard-coded. A clip from my submission recording.</p>
+        <p class="meta">May 2026 &middot; Playwright &middot; <a href="https://github.com/anuujshrestha/ekantipur-scraper">repository</a></p>
+      </article>
+
+      <article class="tile reveal">
+        <div class="tvis shot"><img src="assets/img/perftrail.webp" alt="PerfTrail showing CPU, memory, GPU, disk and network history" loading="lazy"></div>
+        <h3>PerfTrail</h3>
+        <p>Task Manager that remembers: logs every resource once a second for days. One 147&nbsp;KB exe; the logger costs about 0.004% CPU. Built with an AI assistant; not released yet.</p>
+        <p class="meta">Dec 2026 &middot; C, Win32</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== path -->
+<section class="band" id="path" style="--a:#5a3048;--b:#a0565a">
+  <div class="wrap">
+    <p class="kicker">The path so far</p>
+    <ol class="path">
+      <li><span class="yr">2026</span><div><b>Research intern, NAAMII AI and Ethics Lab</b><p>T4A dashboard data, failure reports, election-manifesto analysis.</p></div></li>
+      <li><span class="yr">2026</span><div><b>Graduated, BE Computer Engineering, IOE Pulchowk</b><p>Capstone on 4D Gaussian splatting.</p></div></li>
+      <li><span class="yr">2025&ndash;26</span><div><b>AI intern, Hypermart</b><p>Found no skin-condition data that represents South Asian skin and said so; then trained a 21-condition classifier with the team.</p></div></li>
+      <li><span class="yr">2025&ndash;26</span><div><b>Nepal AI School (ANAIS 2025)</b><p>Ten days of RL, generative models, AI safety. Pitched glacial-lake monitoring.</p></div></li>
+      <li><span class="yr">2023&ndash;26</span><div><b>Engineering Students' Group of Bhaktapur</b><p>Creative head, then executive member: events, a blood drive, a Ranjana Lipi workshop.</p></div></li>
+      <li><span class="yr">2019&ndash;23</span><div><b>Graphic design first</b><p>A design course at Neosphere, then posters and banners for PDSC and LOCUS at Pulchowk.</p></div></li>
+    </ol>
+    <p class="aside">Outside the terminal I write poetry in Nepali, and I speak Nepali, Newari and English.</p>
+  </div>
+</section>
+
+<!-- ======================================================== sunrise: contact -->
+<div class="horizon" aria-hidden="true"><i class="sundisc"></i></div>
+<section class="band day" id="contact" style="--a:#f4d7b9;--b:#fbf3e8">
+  <div class="wrap">
+    <p class="kicker">Morning</p>
+    <h2 class="hello">Write to me.</h2>
+    <p class="mail"><a href="mailto:anuujshrestha729@gmail.com" id="email">anuujshrestha729@gmail.com</a> <button type="button" class="btn" id="copy">Copy</button></p>
+    <p class="elsewhere"><a href="https://github.com/anuujshrestha">GitHub</a> <a href="https://linkedin.com/in/anuujshrestha">LinkedIn</a> <span>Lalitpur and Bhaktapur, UTC+5:45</span></p>
+    <p class="colophon">HTML, CSS, JavaScript and three.js. Try-on images from the CURVTON-205K paper (CC BY-NC 4.0). Peaks placed from coordinates; terrain generated.</p>
+    <p class="colophon" style="margin-top:8px;border:0;padding:0">Other versions: <a href="plain/">plain</a> &middot; <a href="3d/">3D header</a></p>
+  </div>
+</section>
+
+</main>
+
+<script src="js/scene.js"></script>
+<script src="js/loop.js"></script>
+<script src="js/widgets.js"></script>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  window.Portfolio3D.start(THREE, OrbitControls);
+</script>
+</body>
+</html>
